@@ -1,0 +1,50 @@
+/* alert-list.component.scss */
+.alert-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 8px;
+
+    /* Custom Scrollbar */
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+
+    .alert-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        background: #f8fafc;
+        border-radius: 8px;
+        border-left: 4px solid transparent;
+        transition: background 0.2s;
+
+        &:hover {
+            background: #f1f5f9;
+        }
+
+        /* Type Variations */
+        &[data-type="critical"] { border-left-color: #ef4444; }
+        &[data-type="warning"] { border-left-color: #f59e0b; }
+        &[data-type="info"] { border-left-color: #3b82f6; }
+
+        .alert-content {
+            display: flex;
+            flex-direction: column;
+
+            .alert-title {
+                margin: 0;
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: #334155;
+            }
+
+            .alert-time {
+                font-size: 0.75rem;
+                color: #94a3b8;
+            }
+        }
+    }
+}

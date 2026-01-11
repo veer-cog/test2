@@ -1,0 +1,64 @@
+/* stat-card.component.scss */
+.stat-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f1f5f9;
+    transition: transform 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+
+    .icon-container {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        i {
+            font-size: 1.5rem;
+            color: #0052cc; // Default blue, but can be overridden
+        }
+    }
+
+    .data-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        .label {
+            font-size: 0.875rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .trend {
+            font-size: 0.75rem;
+            font-weight: 600;
+
+            &.up {
+                color: #22c55e; // Success Green
+                &::before { content: '↑ '; }
+            }
+
+            &.down {
+                color: #ef4444; // Error Red
+                &::before { content: '↓ '; }
+            }
+        }
+    }
+}

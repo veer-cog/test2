@@ -1,0 +1,30 @@
+/* data-grid.component.scss */
+:host {
+    display: block;
+    width: 100%;
+}
+
+.ag-theme-quartz {
+    /* Customizing the AG Grid look to match your app */
+    --ag-grid-size: 6px;
+    --ag-list-item-height: 40px;
+    --ag-header-background-color: #f8fafc;
+    --ag-header-foreground-color: #64748b;
+    --ag-header-cell-font-weight: 600;
+    --ag-border-color: #e2e8f0;
+    --ag-row-hover-color: #f1f5f9;
+    --ag-selected-row-background-color: #e3f2fd;
+
+    height: 450px; // Fixed height for the grid
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+/* Ensure pagination and icons look clean */
+.ag-paging-panel {
+    border-top: 1px solid #e2e8f0 !important;
+    font-size: 0.85rem;
+    color: #64748b;
+}

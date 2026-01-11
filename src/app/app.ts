@@ -1,9 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLinkWithHref } from '@angular/router';
+import { ToastModule } from 'primeng/toast';
+import { LayoutComponent } from "./shareable/components/layout.component/layout.component";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ToastModule, RouterLinkWithHref, LayoutComponent],
+  standalone: true,
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

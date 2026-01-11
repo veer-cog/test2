@@ -1,0 +1,13 @@
+
+<div class="login-wrapper">
+  <p-card class="login-card">
+    <h2>Welcome back</h2>
+    <p>Sign in to your account</p>
+
+    <app-dynamic-form
+      [fields]="fields"
+      submitLabel="Sign In"
+      (formSubmit)="login($event)">
+    </app-dynamic-form>
+  </p-card>
+</div>

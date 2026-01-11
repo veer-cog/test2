@@ -1,0 +1,34 @@
+<div class="dashboard-container">
+    <div class="stats-grid">
+        <app-stat-card label="Total Vehicles" value="248" icon="pi pi-car" trend="+12%" [isPositive]="true" color="#EFF6FF"></app-stat-card>
+        <app-stat-card label="Active Shipments" value="85" icon="pi pi-box" trend="+5%" [isPositive]="true" color="#F0FDF4"></app-stat-card>
+        <app-stat-card label="Drivers on Duty" value="42" icon="pi pi-users" trend="-2%" [isPositive]="false" color="#FFF7ED"></app-stat-card>
+        <app-stat-card label="Pending Alerts" value="07" icon="pi pi-bell" trend="Stable" [isPositive]="true" color="#FEF2F2"></app-stat-card>
+    </div>
+
+    <div class="charts-row">
+        <div class="chart-wrapper">
+            <app-dashboard-chart title="Shipment Analytics" type="line" [data]="shipmentChartData()" [options]="shipmentChartOptions()" height="350px"></app-dashboard-chart>
+        </div>
+        <div class="chart-wrapper">
+            <app-dashboard-chart title="Quarterly Revenue" type="bar" [data]="revenueChartData()" height="350px"></app-dashboard-chart>
+        </div>
+    </div>
+
+    <div class="bottom-row">
+
+        <div class="table-container section-card">
+            <h4>Recent Shipments</h4>
+            <app-data-grid [rows]="shipmentData()" [cols]="columnDefs"></app-data-grid>
+        </div>
+
+        <div class="alerts-container section-card">
+            <div class="card-header">
+                <h4>System Alerts</h4>
+                <button class="view-all-btn">View All</button>
+            </div>
+            <app-alert-list [alerts]="recentAlerts()"></app-alert-list>
+        </div>
+
+    </div>
+</div>

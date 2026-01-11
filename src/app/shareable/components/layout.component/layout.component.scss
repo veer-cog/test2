@@ -1,0 +1,233 @@
+/* layout.component.scss */
+
+// --- 1. Main Layout Wrapper ---
+.layout-wrapper {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; // Prevents double scrollbars on the window
+}
+
+// --- 2. Sidebar Styles ---
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: #0052cc; // Primary Blue
+    color: white;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    flex-shrink: 0; // Prevents sidebar from being squashed
+
+    // --- Collapsed State ---
+    &.collapsed {
+        width: 70px; // Minimized width
+
+        .logo-text,
+        .nav-label,
+        .sidebar-footer .nav-label {
+            display: none; // Completely remove text to prevent overflow
+        }
+
+        .sidebar-logo {
+            justify-content: center;
+            padding: 0;
+        }
+
+        .nav-item {
+            justify-content: center; // Center icons when text is gone
+            padding-left: 0;
+            padding-right: 0;
+
+            i {
+                margin: 0; // Remove margin so icon sits perfectly in center
+            }
+        }
+    }
+
+    // --- Sidebar Header (Logo) ---
+    .sidebar-logo {
+        height: 64px; // Matches Topbar height
+        display: flex;
+        align-items: center;
+        padding: 0 1.5rem;
+        gap: 12px;
+        flex-shrink: 0;
+        white-space: nowrap; // Prevents text wrapping
+
+        .logo-box {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    // --- Sidebar Navigation (Scrollable Area) ---
+    .sidebar-nav {
+        flex: 1; // Takes all available vertical space
+        display: flex;
+        flex-direction: column;
+        padding: 1rem 0;
+        overflow-y: auto; // Internal scroll for menu
+        overflow-x: hidden;
+        gap: 4px; // Spacing between menu items
+
+        // Custom Scrollbar for Sidebar
+        &::-webkit-scrollbar { width: 4px; }
+        &::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            min-height: 48px; // Touch target size
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+
+            i {
+                font-size: 1.2rem;
+                width: 24px; // Fixed width for alignment
+                text-align: center;
+                margin-right: 12px;
+                flex-shrink: 0;
+            }
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: white;
+            }
+
+            &.active {
+                background: rgba(255, 255, 255, 0.15);
+                color: white;
+                border-left: 4px solid #60a5fa; // Active indicator line
+            }
+        }
+    }
+
+    // --- Sidebar Footer (Settings/Logout) ---
+    .sidebar-footer {
+        flex-shrink: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.5rem 0;
+        margin-top: auto;
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            min-height: 48px;
+            white-space: nowrap;
+            transition: background 0.2s;
+
+            i {
+                font-size: 1.2rem;
+                width: 24px;
+                text-align: center;
+                margin-right: 12px;
+                flex-shrink: 0;
+            }
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.1);
+                color: white;
+            }
+
+            &.logout:hover {
+                 color: #fca5a5; // Light red on hover for logout
+            }
+        }
+    }
+}
+
+// --- 3. Main Container Area ---
+.main-container {
+    flex: 1; // Takes remaining width next to sidebar
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-width: 0; // CRITICAL: Fixes flexbox overflow issues with grids/charts
+    background-color: #f8fafc; // Light background
+}
+
+// --- 4. Topbar Styles ---
+.topbar {
+    height: 64px;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    flex-shrink: 0; // Topbar never shrinks
+
+    .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .system-name {
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 1rem;
+
+            @media (max-width: 768px) {
+                display: none; // Hide on mobile if needed
+            }
+        }
+    }
+
+    .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .p-input-icon-left {
+            input { width: 200px; }
+            i { z-index: 1; }
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-left: 1rem;
+            border-left: 1px solid #e2e8f0;
+            cursor: pointer;
+
+            .username {
+                font-weight: 600;
+                font-size: 0.9rem;
+                color: #334155;
+            }
+        }
+    }
+}
+
+// --- 5. Content Area (Where Router Outlet Is) ---
+.content {
+    flex: 1; // Fills remaining vertical space
+    overflow-y: auto; // Enables scrolling ONLY here
+    overflow-x: hidden;
+    padding: 1.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    // Ensure content takes full width
+    width: 100%;
+}

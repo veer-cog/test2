@@ -1,0 +1,20 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  @for (field of fields; track field.name) {
+    <div class="field">
+      <label>{{ field.label }}</label>
+
+      <input
+        pInputText
+        [type]="field.type"
+        [formControlName]="field.name" />
+    </div>
+  }
+
+  <p-button
+    type="submit"
+    [label]="submitLabel"
+    styleClass="p-button-primary w-full">
+  </p-button>
+
+</form>
